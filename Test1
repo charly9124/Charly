@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plateforme Pro - Parrainage et Abonnement</title>
+<style>
+  body { font-family: Arial, sans-serif; margin:0; padding:0; background:#f4f4f4; color:#333; }
+  header { background:#2c3e50; color:white; padding:20px 0; text-align:center; }
+  h1, h2 { margin:10px 0; }
+  .container { max-width:1000px; margin:0 auto; padding:20px; }
+  .buttons { display:flex; justify-content:center; gap:20px; margin:20px 0; }
+  button { padding:15px 25px; font-size:16px; border:none; border-radius:5px; cursor:pointer; }
+  .btn-pro { background:#e67e22; color:white; }
+  .btn-client { background:#27ae60; color:white; }
+  section { margin:40px 0; padding:20px; background:white; border-radius:10px; box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+  .blur { filter: blur(8px); pointer-events:none; user-select:none; }
+  .pay-section { text-align:center; margin-top:20px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Plateforme Professionnelle de Mise en Relation</h1>
+  <p>Connectez clients, professionnels et réseaux de confiance</p>
+</header>
+
+<div class="container">
+
+  <!-- Accueil -->
+  <section>
+    <h2>Choisissez votre espace</h2>
+    <div class="buttons">
+      <button class="btn-pro" onclick="showSection('pro')">Professionnels</button>
+      <button class="btn-client" onclick="showSection('client')">Clients</button>
+    </div>
+  </section>
+
+  <!-- Espace Professionnels -->
+  <section id="pro" style="display:none;">
+    <h2>Espace Professionnels</h2>
+    <p>Vous pouvez proposer vos services, publier vos missions, et parrainer d’autres professionnels.</p>
+    <p>Abonnement mensuel : <strong>15€/mois</strong> pour publier vos offres et accéder aux missions.</p>
+    <div class="pay-section">
+      <button onclick="subscribe('pro')">S’abonner et Débloquer</button>
+    </div>
+    <div id="pro-content" class="blur">
+      <p>Contenu exclusif : ici vous verrez toutes les missions disponibles et profils de clients.</p>
+    </div>
+  </section>
+
+  <!-- Espace Clients -->
+  <section id="client" style="display:none;">
+    <h2>Espace Clients / Chercheurs de travail</h2>
+    <p>Vous cherchez un professionnel ou souhaitez publier vos besoins. Pour accéder aux informations complètes, un abonnement est nécessaire.</p>
+    <p>Abonnement mensuel : <strong>10€/mois</strong> pour accéder aux offres et profils.</p>
+    <div class="pay-section">
+      <button onclick="subscribe('client')">S’abonner et Débloquer</button>
+    </div>
+    <div id="client-content" class="blur">
+      <p>Contenu exclusif : ici vous verrez tous les profils et offres de professionnels.</p>
+    </div>
+  </section>
+
+  <!-- Parrainage -->
+  <section>
+    <h2>Système de Parrainage</h2>
+    <p>Chaque professionnel peut parrainer d’autres pros. Le patron est responsable de ses filleuls : qualité, fiabilité et comportement.</p>
+    <p>Un problème causé par un filleul impacte son patron dans le réseau, garantissant un réseau solide et fiable.</p>
+    <div style="text-align:center; margin-top:20px;">
+      <img src="https://i.imgur.com/0VJ2lVh.png" alt="Schéma Parrainage" style="max-width:100%; border-radius:10px;">
+    </div>
+  </section>
+
+</div>
+
+<script>
+function showSection(section) {
+  document.getElementById('pro').style.display = section === 'pro' ? 'block' : 'none';
+  document.getElementById('client').style.display = section === 'client' ? 'block' : 'none';
+}
+
+function subscribe(role) {
+  if(role === 'pro') {
+    document.getElementById('pro-content').classList.remove('blur');
+    alert('Merci pour votre abonnement Pro ! Contenu débloqué.');
+  } else if(role === 'client') {
+    document.getElementById('client-content').classList.remove('blur');
+    alert('Merci pour votre abonnement Client ! Contenu débloqué.');
+  }
+}
+</script>
+
+</body>
+</html>
